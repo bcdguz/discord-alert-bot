@@ -63,6 +63,18 @@ npm run dev
 
 The `/scrape` command is temporary developer tooling. The main MVP flow will be scheduled product checks that post alerts automatically.
 
+## Product Alerts
+
+Watches are loaded from `config/watches.json`. Local state for duplicate suppression is written to `data/alert-state.json` by default. Both files are ignored by Git; keep `config/watches.example.json` updated when the watch shape changes.
+
+The bot starts alert polling after Discord login. The default watch polls the Steam Deck page hourly and posts to `DISCORD_ALERT_CHANNEL_ID` when the Steam Deck OLED 512 GB listing appears available.
+
+Run unit tests:
+
+```bash
+npm test
+```
+
 ## Notes On Scraping
 
 Start with simple HTTP scraping whenever possible. Use browser automation only when a site truly requires JavaScript rendering, login flows, or interaction. Always respect a site's terms, robots policy, rate limits, and authentication boundaries.
