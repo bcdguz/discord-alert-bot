@@ -14,8 +14,7 @@ export async function scrapePagePreview(inputUrl: string): Promise<PagePreview> 
     headers: {
       "user-agent": config.SCRAPER_USER_AGENT,
       accept: "text/html,application/xhtml+xml"
-    },
-    maxRedirections: 3
+    }
   });
 
   if (response.statusCode < 200 || response.statusCode >= 300) {

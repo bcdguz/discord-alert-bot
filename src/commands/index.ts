@@ -1,9 +1,15 @@
-import type { ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
+import type {
+  ChatInputCommandInteraction,
+  RESTPostAPIChatInputApplicationCommandsJSONBody
+} from "discord.js";
 import { pingCommand } from "./ping.ts";
 import { scrapeCommand } from "./scrape.ts";
 
 export type BotCommand = {
-  data: SlashCommandBuilder;
+  data: {
+    name: string;
+    toJSON(): RESTPostAPIChatInputApplicationCommandsJSONBody;
+  };
   execute(interaction: ChatInputCommandInteraction): Promise<void>;
 };
 

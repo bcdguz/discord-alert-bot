@@ -18,6 +18,11 @@ export type WatchConfig = {
   enabled: boolean;
 };
 
+export type WatchFileConfig = {
+  pollIntervalMinutes: number;
+  watches: WatchConfig[];
+};
+
 export type AlertSource = {
   id: string;
   check(): Promise<Alert[]>;
