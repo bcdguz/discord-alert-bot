@@ -1,0 +1,12 @@
+{
+  "pollIntervalMinutes": 60,
+  "watches": [
+    {
+      "id": "steam-deck-oled-512gb",
+      "name": "Steam Deck OLED 512 GB",
+      "type": "product-restock",
+      "url": "https://store.steampowered.com/steamdeck",
+      "enabled": true
+    }
+  ]
+}
